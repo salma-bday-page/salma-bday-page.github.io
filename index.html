@@ -108,8 +108,8 @@ var err=document.getElementById('err'),timer;
 function showErr(m){err.textContent=m;err.className='mm-error show';clearTimeout(timer);timer=setTimeout(function(){err.className='mm-error';err.textContent='';},3000);}
 function check(){var d=parseInt(document.getElementById('day').value,10),m=parseInt(document.getElementById('month').value,10);
 if(!d||!m){showErr('أدخلي اليوم والشهر الأول!');return;}
-if(d===BDAY.day&&m===BDAY.month){initAudio();var l=document.getElementById('login');l.style.opacity='0';l.style.transform='scale(.8)';setTimeout(function(){l.style.display='none';var mn=document.getElementById('main');mn.className='mm-main';window.scrollTo(0,0);watchPoem();startLoop();},500);}
+if(d===BDAY.day&&m===BDAY.month){try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:'gate-opened',title:'Gate opened',event:true});}catch(e){}initAudio();var l=document.getElementById('login');l.style.opacity='0';l.style.transform='scale(.8)';setTimeout(function(){l.style.display='none';var mn=document.getElementById('main');mn.className='mm-main';window.scrollTo(0,0);watchPoem();startLoop();},500);}
 else showErr(ERR[Math.floor(Math.random()*ERR.length)]);}
 document.getElementById('go').addEventListener('click',check);
 ['day','month'].forEach(function(id){document.getElementById(id).addEventListener('keypress',function(e){if(e.key==='Enter')check();});});
-var sg=document.getElementById('mmSong');if(sg){sg.addEventListener('play',function(){if(master)master.gain.value=0;});function rs(){if(master&&!muted)master.gain.value=0.7;}sg.addEventListener('pause',rs);sg.addEventListener('ended',rs);}</script></body></html>
+var sg=document.getElementById('mmSong');if(sg){sg.addEventListener('play',function(){if(master)master.gain.value=0;});function rs(){if(master&&!muted)master.gain.value=0.7;}sg.addEventListener('pause',rs);sg.addEventListener('ended',rs);}</script><script data-goatcounter="https://salma-bday.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body></html>
